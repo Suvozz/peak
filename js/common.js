@@ -271,7 +271,38 @@ function initSearch() {
     });
 }
 
+/* ---------------- Переключатель дневной/ночной темы ----------------
+   Ранний скрипт в <head> ставит html[data-theme="dark"] из localStorage,
+   здесь — только обработка кнопки в правом нижнем углу. */
+
+function initTheme() {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+
+    function apply() {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.textContent = dark ? "☀️" : "🌙";
+        btn.title = dark ? "Дневной режим" : "Ночной режим";
+    }
+
+    btn.addEventListener("click", () => {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (dark) {
+            document.documentElement.removeAttribute("data-theme");
+        } else {
+            document.documentElement.setAttribute("data-theme", "dark");
+        }
+        try {
+            localStorage.setItem("theme", dark ? "light" : "dark");
+        } catch (e) { /* приватный режим браузера — тема не сохранится */ }
+        apply();
+    });
+
+    apply();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
     initOnline();
     initSearch();
 });

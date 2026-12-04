@@ -1,6 +1,6 @@
-# EventParty — сайт статистики
+# PEAK — сайт статистики
 
-Голубо-белый сайт для ивент-сервера: топ игроков по ELO, профили с
+Голубо-белый сайт для ивент-сервера **PEAK**: топ игроков по ELO, профили с
 статистикой и историей ивентов, страница ивентов и информация о сервере.
 
 ## Как это работает
@@ -34,14 +34,15 @@ Minecraft-сервер ──(GitHub API, HTTPS)──▶ репозиторий
 
 ### 1. Репозиторий и GitHub Pages
 
-1. Создайте публичный репозиторий на GitHub (например `eventparty-site`).
+1. Создайте публичный репозиторий на GitHub (например `peak`).
    Приватный репозиторий не подойдёт — GitHub Pages по бесплатному тарифу
    работает только с публичными.
 2. Загрузите в него содержимое этой папки (включая `data/stats.json`).
 3. В настройках репозитория: **Settings → Pages → Build and deployment →
    Source: Deploy from a branch → Branch: main → / (root) → Save**.
 4. Через минуту сайт будет доступен по адресу
-   `https://ВАШ-НИК.github.io/ИМЯ-РЕПОЗИТОРИЯ/`.
+   `https://ВАШ-НИК.github.io/ИМЯ-РЕПОЗИТОРИЯ/`
+   (у нас: <https://suvozz.github.io/peak/>).
 
 ### 2. Токен для плагина
 
@@ -64,7 +65,7 @@ Minecraft-сервер ──(GitHub API, HTTPS)──▶ репозиторий
 ```yaml
 github:
   enabled: true
-  repo: "ВАШ-НИК/eventparty-site"
+  repo: "Suvozz/peak"
   token: "ВАШ_ТОКЕН"
   branch: "main"
   path: "data/stats.json"

@@ -122,7 +122,7 @@ async function load() {
         return;
     }
 
-    document.title = data.name + " — профиль — EventParty";
+    document.title = data.name + " — профиль — PEAK";
 
     document.getElementById("hero-skeleton").outerHTML = renderHero(data);
     document.getElementById("stat-grid").innerHTML = renderStats(data);

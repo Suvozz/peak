@@ -1,6 +1,8 @@
 /* ============================================================
-   EventParty — голубо-белая дизайн-система
+   PEAK — голубо-белая дизайн-система
    Светлая тема: белый фон, голубые акценты, мягкие тени.
+   Ночная тема (html[data-theme="dark"]): серый фон, тёмные
+   карточки — включается кнопкой в правом нижнем углу.
    ============================================================ */
 
 :root {
@@ -22,6 +24,16 @@
     --card:     #ffffff;
     --bg:       #f4faff;
 
+    /* Поверхности (меняются ночной темой) */
+    --header-bg: rgba(255, 255, 255, .85);
+    --soft-bg:   #fbfdff;
+    --thead:     #fbfdff;
+    --panel-head-from: var(--blue-50);
+    --panel-head-to:   #ffffff;
+    --btn-bg:    #ffffff;
+    --podium-first-from: #fffdf5;
+    --podium-first-to:   #ffffff;
+
     /* Акценты */
     --gold:   #e8a400;
     --silver: #93a7bd;
@@ -37,6 +49,52 @@
     --font: "Segoe UI", "Inter", Roboto, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --mono: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
 }
+
+/* ---------------- Ночной режим ----------------
+   Атрибут ставит ранний скрипт в <head> (по localStorage),
+   чтобы страница сразу открывалась в нужной теме. */
+
+html[data-theme="dark"] {
+    /* Голубые: светлее — они работают как текст на тёмном */
+    --blue-700: #9ed0ff;
+    --blue-600: #62b0f7;
+    --blue-500: #2f8be8;
+    --blue-400: #57a9f5;
+    --blue-300: #8ec8fb;
+    --blue-200: #2c4a66;
+    --blue-100: #26333f;
+    --blue-50:  #2a323a;
+
+    /* Нейтрали: фон становится серым */
+    --ink:      #eef2f6;
+    --ink-soft: #c3ccd5;
+    --muted:    #939daa;
+    --line:     #4b5158;
+    --card:     #3b4046;
+    --bg:       #34383d;
+
+    --header-bg: rgba(52, 56, 61, .88);
+    --soft-bg:   #383d42;
+    --thead:     #383d42;
+    --panel-head-from: #2a323a;
+    --panel-head-to:   #3b4046;
+    --btn-bg:    #3b4046;
+    --podium-first-from: #46412f;
+    --podium-first-to:   #3b4046;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .3);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 14px 34px rgba(0, 0, 0, .4);
+}
+
+/* Плашки с белым текстом: в ночном режиме держим насышенный голубой,
+   иначе белые буквы на светлом градиенте станут нечитаемыми. */
+html[data-theme="dark"] .logo-mark,
+html[data-theme="dark"] .info-card .icon,
+html[data-theme="dark"] .game-card .icon {
+    background: linear-gradient(135deg, var(--blue-500), #1473d4);
+}
+
+html[data-theme="dark"] .rank-chip { background: #1473d4; }
 
 * { box-sizing: border-box; }
 
@@ -72,7 +130,7 @@ img { image-rendering: auto; }
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, .85);
+    background: var(--header-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
 }
@@ -187,7 +245,7 @@ img { image-rendering: auto; }
     padding: 8px 12px 8px 34px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: #fff;
+    background: var(--card);
     color: var(--ink);
     outline: none;
     transition: border-color .15s, box-shadow .15s;
@@ -228,7 +286,7 @@ img { image-rendering: auto; }
     top: calc(100% + 8px);
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow);
@@ -297,7 +355,7 @@ img { image-rendering: auto; }
 }
 
 .count-badge {
-    background: #fff;
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: 8px 14px;
@@ -339,7 +397,7 @@ img { image-rendering: auto; }
 
 .podium-card.first {
     border-color: rgba(232, 164, 0, .55);
-    background: linear-gradient(180deg, #fffdf5 0%, #ffffff 55%);
+    background: linear-gradient(180deg, var(--podium-first-from) 0%, var(--podium-first-to) 55%);
 }
 
 .podium-card.first::before {
@@ -438,7 +496,7 @@ img { image-rendering: auto; }
     gap: 16px;
     padding: 16px 22px;
     border-bottom: 1px solid var(--line);
-    background: linear-gradient(180deg, var(--blue-50), #fff);
+    background: linear-gradient(180deg, var(--panel-head-from), var(--panel-head-to));
 }
 
 .panel-head h2 {
@@ -471,7 +529,7 @@ table.lb th {
     text-transform: uppercase;
     color: var(--muted);
     padding: 13px 22px;
-    background: #fbfdff;
+    background: var(--thead);
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
 }
@@ -536,7 +594,7 @@ table.lb th.num, table.lb td.num {
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: center;
-    background: #fbfdff;
+    background: var(--soft-bg);
 }
 
 .btn {
@@ -546,7 +604,7 @@ table.lb th.num, table.lb td.num {
     padding: 9px 20px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--blue-300);
-    background: #fff;
+    background: var(--btn-bg);
     color: var(--blue-700);
     cursor: pointer;
     transition: background .15s, box-shadow .15s;
@@ -831,7 +889,7 @@ table.lb th.num, table.lb td.num {
 .footer {
     margin-top: auto;
     border-top: 1px solid var(--line);
-    background: #fff;
+    background: var(--card);
     padding: 22px 0;
 }
 
@@ -846,6 +904,31 @@ table.lb th.num, table.lb td.num {
 }
 
 .footer-inner a { color: var(--blue-600); font-weight: 600; }
+
+/* ---------------- Кнопка переключения темы ---------------- */
+
+.theme-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-hover);
+    transition: transform .15s;
+}
+
+.theme-toggle:hover { transform: translateY(-2px) scale(1.05); }
+.theme-toggle:active { transform: scale(.95); }
 
 /* ---------------- Адаптив ---------------- */
 

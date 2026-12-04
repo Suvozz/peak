@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>О сервере — EventParty</title>
-    <meta name="description" content="EventParty — командные ивенты в Minecraft: игры, правила, адрес сервера.">
+    <title>О сервере — PEAK</title>
+    <meta name="description" content="PEAK — командные ивенты в Minecraft: игры, правила, адрес сервера.">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231473d4'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>EP</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231473d4'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>P</text></svg>">
+    <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
 <body>
 
 <header class="header">
     <div class="container header-inner">
         <a class="logo" href="index.html">
-            <span class="logo-mark">EP</span>
-            <span>EventParty<span class="logo-sub">Minecraft ивенты</span></span>
+            <span class="logo-mark">P</span>
+            <span>PEAK<span class="logo-sub">Minecraft ивенты</span></span>
         </a>
         <nav class="nav">
             <a href="index.html">Топ игроков</a>
@@ -37,7 +38,7 @@
         <p class="eyebrow">О сервере</p>
         <div class="head-row">
             <div>
-                <h1>EventParty — командные ивенты</h1>
+                <h1>PEAK — командные ивенты</h1>
                 <p class="subtitle">Капитаны, драфт команд, игры и борьба за ELO. Каждый ивент — новый турнир.</p>
             </div>
         </div>
@@ -74,7 +75,7 @@
         <h2>Игры на ивентах</h2>
         <span class="hint">Правила каждого режима</span>
     </div>
-    <div style="border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:22px; background:#fbfdff; margin-bottom:34px;">
+    <div style="border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:22px; background:var(--soft-bg); margin-bottom:34px;">
 
         <div class="game-card">
             <div class="icon">◈</div>
@@ -122,7 +123,7 @@
         <h2>Как проходит ивент</h2>
         <span class="hint">Формат турнира</span>
     </div>
-    <div style="border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:22px; background:#fbfdff; margin-bottom:40px;">
+    <div style="border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:22px; background:var(--soft-bg); margin-bottom:40px;">
         <div class="info-grid" style="margin-bottom:0">
             <div class="info-card" style="box-shadow:none; border:none; padding:0">
                 <div class="icon">1</div>
@@ -151,7 +152,7 @@
 
 <footer class="footer">
     <div class="container footer-inner">
-        <span>© EventParty — командные ивенты в Minecraft</span>
+        <span>© PEAK — командные ивенты в Minecraft</span>
         <span>
             <a href="index.html">Топ игроков</a> ·
             <a href="events.html">Ивенты</a> ·
@@ -159,6 +160,8 @@
         </span>
     </div>
 </footer>
+
+<button class="theme-toggle" id="theme-toggle" type="button" title="Ночной режим" aria-label="Переключить дневной и ночной режим">🌙</button>
 
 <script src="js/config.js"></script>
 <script src="js/common.js"></script>
