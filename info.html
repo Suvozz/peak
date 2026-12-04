@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О сервере — EventParty</title>
+    <meta name="description" content="EventParty — командные ивенты в Minecraft: игры, правила, адрес сервера.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231473d4'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>EP</text></svg>">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-mark">EP</span>
+            <span>EventParty<span class="logo-sub">Minecraft ивенты</span></span>
+        </a>
+        <nav class="nav">
+            <a href="index.html">Топ игроков</a>
+            <a href="events.html">Ивенты</a>
+            <a href="info.html" class="active">О сервере</a>
+        </nav>
+        <div class="header-right">
+            <span class="online-pill" id="online-pill"><span class="dot"></span><span id="online-text">…</span></span>
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Поиск игрока…" autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-head">
+        <p class="eyebrow">О сервере</p>
+        <div class="head-row">
+            <div>
+                <h1>EventParty — командные ивенты</h1>
+                <p class="subtitle">Капитаны, драфт команд, игры и борьба за ELO. Каждый ивент — новый турнир.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-grid">
+        <div class="info-card">
+            <div class="icon">IP</div>
+            <h3>Адрес сервера</h3>
+            <p class="big" id="server-ip">—</p>
+            <p style="margin-top:8px">Версия: <b>1.21.11</b> (Paper/Purpur)</p>
+        </div>
+        <div class="info-card">
+            <div class="icon">◉</div>
+            <h3>Онлайн сейчас</h3>
+            <p class="big" id="info-online">…</p>
+            <p style="margin-top:8px" id="info-players-total">Загрузка данных…</p>
+        </div>
+        <div class="info-card">
+            <div class="icon">⚑</div>
+            <h3>Игроков в топе</h3>
+            <p class="big" id="info-players">…</p>
+            <p style="margin-top:8px">Рейтинг по ELO обновляется после каждого ивента</p>
+        </div>
+        <div class="info-card">
+            <div class="icon">♪</div>
+            <h3>Discord</h3>
+            <p class="big" style="font-size:19px"><a href="https://discord.gg/f78BcvkCK8" target="_blank" rel="noopener">discord.gg/f78BcvkCK8</a></p>
+            <p style="margin-top:8px">Объявления о ивентах публикуются там</p>
+        </div>
+    </section>
+
+    <div class="panel-head" style="border-radius:var(--radius) var(--radius) 0 0; border:1px solid var(--line); border-bottom:none;">
+        <h2>Игры на ивентах</h2>
+        <span class="hint">Правила каждого режима</span>
+    </div>
+    <div style="border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:22px; background:#fbfdff; margin-bottom:34px;">
+
+        <div class="game-card">
+            <div class="icon">◈</div>
+            <div>
+                <h3>Дроппер</h3>
+                <p>Прыжки по платформам вниз: каждый уровень сложнее предыдущего (EASY → MEDIUM → HARD → EXTREME).
+                    Кто быстрее пройдёт все уровни и меньше раз упадёт — тот и победитель. Падение вниз — потеря очков.</p>
+                <div class="game-tags"><span class="tag">Соло</span><span class="tag">Паркур</span><span class="tag">Скорость</span></div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="icon">▼</div>
+            <div>
+                <h3>Пустота</h3>
+                <p>Арена над бездной: команды сражаются на островах, выживают и выбрасывают друг друга в пустоту.
+                    Учитываются киллы, победа достаётся команде, продержавшейся дольше всех.</p>
+                <div class="game-tags"><span class="tag">Команды</span><span class="tag">PvP</span><span class="tag">Киллы</span></div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="icon">✋</div>
+            <div>
+                <h3>Нижнему не жить</h3>
+                <p>Все стоят на платформе, которая постепенно сужается. Очки начисляются за время выживания:
+                    кто дольше всех продержится на краю — тот и герой раунда.</p>
+                <div class="game-tags"><span class="tag">Соло</span><span class="tag">Выживание</span><span class="tag">Платформа</span></div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="icon">❄</div>
+            <div>
+                <h3>Сплиф</h3>
+                <p>Арена из пяти слоёв снега и лавы внизу. Игроки с алмазными лопатами копают друг другу под ноги.
+                    Очки за прорубленные слои, киллы и победу в раунде. Игра идёт несколько раундов.</p>
+                <div class="game-tags"><span class="tag">Соло</span><span class="tag">Копание</span><span class="tag">PvP выкл.</span><span class="tag">3 раунда</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel-head" style="border-radius:var(--radius) var(--radius) 0 0; border:1px solid var(--line); border-bottom:none;">
+        <h2>Как проходит ивент</h2>
+        <span class="hint">Формат турнира</span>
+    </div>
+    <div style="border:1px solid var(--line); border-top:none; border-radius:0 0 var(--radius) var(--radius); padding:22px; background:#fbfdff; margin-bottom:40px;">
+        <div class="info-grid" style="margin-bottom:0">
+            <div class="info-card" style="box-shadow:none; border:none; padding:0">
+                <div class="icon">1</div>
+                <h3>Капитаны</h3>
+                <p>Хост назначает капитанов команд — у каждого свой цвет из восьми доступных.</p>
+            </div>
+            <div class="info-card" style="box-shadow:none; border:none; padding:0">
+                <div class="icon">2</div>
+                <h3>Драфт</h3>
+                <p>Капитаны по очереди выбирают игроков в свою команду (/choose).</p>
+            </div>
+            <div class="info-card" style="box-shadow:none; border:none; padding:0">
+                <div class="icon">3</div>
+                <h3>Игры</h3>
+                <p>Команды играют режимы по очереди: Дроппер, Пустота, Нижнему не жить, Сплиф.</p>
+            </div>
+            <div class="info-card" style="box-shadow:none; border:none; padding:0">
+                <div class="icon">4</div>
+                <h3>Очки и ELO</h3>
+                <p>За ивент начисляются очки и ELO — итоги попадают в рейтинг на сайте.</p>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© EventParty — командные ивенты в Minecraft</span>
+        <span>
+            <a href="index.html">Топ игроков</a> ·
+            <a href="events.html">Ивенты</a> ·
+            <a href="https://discord.gg/f78BcvkCK8" target="_blank" rel="noopener">Discord</a>
+        </span>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ивенты — EventParty</title>
+    <meta name="description" content="Последние ивенты EventParty: даты, победители и результаты команд.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231473d4'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>EP</text></svg>">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-mark">EP</span>
+            <span>EventParty<span class="logo-sub">Minecraft ивенты</span></span>
+        </a>
+        <nav class="nav">
+            <a href="index.html">Топ игроков</a>
+            <a href="events.html" class="active">Ивенты</a>
+            <a href="info.html">О сервере</a>
+        </nav>
+        <div class="header-right">
+            <span class="online-pill" id="online-pill"><span class="dot"></span><span id="online-text">…</span></span>
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Поиск игрока…" autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-head">
+        <p class="eyebrow">История</p>
+        <div class="head-row">
+            <div>
+                <h1>Последние ивенты</h1>
+                <p class="subtitle">Итоги завершённых ивентов: победитель и результаты команд</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="events-list">
+        <div class="event-card skeleton" style="height:76px"></div>
+        <div class="event-card skeleton" style="height:76px"></div>
+        <div class="event-card skeleton" style="height:76px"></div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© EventParty — командные ивенты в Minecraft</span>
+        <span>
+            <a href="index.html">Топ игроков</a> ·
+            <a href="events.html">Ивенты</a> ·
+            <a href="https://discord.gg/f78BcvkCK8" target="_blank" rel="noopener">Discord</a>
+        </span>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/events.js"></script>
+</body>
+</html>

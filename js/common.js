@@ -1,0 +1,277 @@
+/* ============================================================
+   Общий код страниц: онлайн-статус, поиск игроков.
+
+   Два режима работы (задаётся в js/config.js):
+   1. Режим репозитория (по умолчанию, для GitHub Pages): сайт
+      читает файл data/stats.json из того же репозитория — все
+      «эндпоинты» API отдаются из этого снимка. Работает всегда,
+      пока сайт доступен; актуальность — до интервала публикации
+      плагина (см. github.interval-seconds в config.yml).
+   2. Режим прямого API: window.API_BASE = "http://адрес:8085" —
+      запросы идут напрямую к плагину (только для http-сайта,
+      иначе браузер блокирует обращение к http как небезопасному).
+   ============================================================ */
+
+const API_BASE = (typeof window.API_BASE !== "undefined" && window.API_BASE)
+    ? window.API_BASE.replace(/\/+$/, "")
+    : (localStorage.getItem("api_base") || "").replace(/\/+$/, "");
+
+/** Кэш снимка data/stats.json (режим репозитория). */
+let snapshotPromise = null;
+
+function loadSnapshot() {
+    if (!snapshotPromise) {
+        // t= — обход кэша CDN GitHub Pages (снимок меняется не чаще интервала)
+        snapshotPromise = fetch("data/stats.json?t=" + Date.now(), { cache: "no-store" })
+            .then(res => {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .catch(err => {
+                snapshotPromise = null; // даём повторить попытку
+                throw err;
+            });
+    }
+    return snapshotPromise;
+}
+
+/** Ответ на «эндпоинт» из снимка data/stats.json. */
+function fromSnapshot(snap, path) {
+    const qIndex = path.indexOf("?");
+    const endpoint = qIndex >= 0 ? path.slice(0, qIndex) : path;
+    const query = qIndex >= 0 ? path.slice(qIndex + 1) : "";
+    const players = snap.players || [];
+    const events = snap.events || [];
+
+    switch (endpoint) {
+        case "/api/status":
+            return snap.status || {};
+        case "/api/leaderboard":
+            return { players };
+        case "/api/players":
+            return { players: players.map(p => ({ name: p.name, uuid: p.uuid })) };
+        case "/api/events":
+            return { events };
+        case "/api/player": {
+            const params = new URLSearchParams(query);
+            const name = (params.get("name") || "").toLowerCase();
+            const uuid = params.get("uuid") || "";
+            let found = null;
+            if (uuid) {
+                found = players.find(p => p.uuid === uuid) || null;
+            } else if (name) {
+                found = players.find(p => (p.name || "").toLowerCase() === name) || null;
+            }
+            if (!found) return { found: false };
+            // История: из последних ивентов, где игрок был в составе команды
+            const history = [];
+            for (const e of events) {
+                for (const r of (e.results || [])) {
+                    if ((r.players || "").includes(found.uuid)) {
+                        history.push({
+                            ended: e.ended, team: r.team, place: r.place,
+                            points: r.points, eloDelta: r.eloDelta
+                        });
+                        break; // в ивенте игрок играет за одну команду
+                    }
+                }
+            }
+            history.sort((a, b) => b.ended - a.ended);
+            return { found: true, ...found, history };
+        }
+        default:
+            throw new Error("Неизвестный эндпоинт: " + endpoint);
+    }
+}
+
+/** Запрос к API: напрямую (API_BASE) или из снимка репозитория. */
+async function api(path) {
+    if (API_BASE) {
+        const res = await fetch(API_BASE + path, { cache: "no-store" });
+        if (!res.ok) {
+            throw new Error("HTTP " + res.status);
+        }
+        return res.json();
+    }
+    return fromSnapshot(await loadSnapshot(), path);
+}
+
+/** Безопасное получение значения из query (?name=… / ?uuid=…). */
+function queryParam(key) {
+    return new URLSearchParams(location.search).get(key) || "";
+}
+
+/** Форматирование числа с разделителями разрядов (1 140). */
+function fmt(n) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return Number(n).toLocaleString("ru-RU");
+}
+
+/** Форматирование даты из ISO/epoch в «4 дек. 2026». */
+function fmtDate(d) {
+    if (!d) return "—";
+    const date = typeof d === "number" ? new Date(d) : new Date(d);
+    if (Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleDateString("ru-RU", {
+        day: "numeric", month: "short", year: "numeric"
+    });
+}
+
+/** Форматирование даты и времени. */
+function fmtDateTime(d) {
+    if (!d) return "—";
+    const date = typeof d === "number" ? new Date(d) : new Date(d);
+    if (Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleString("ru-RU", {
+        day: "numeric", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+    });
+}
+
+/** Скин-аватар игрока (mc-heads.net, как на эталонных сайтах). */
+function headUrl(uuidOrName, size) {
+    const id = encodeURIComponent(uuidOrName || "Steve");
+    return "https://mc-heads.net/avatar/" + id + "/" + (size || 64);
+}
+
+/** Полный скин игрока. */
+function skinUrl(uuidOrName) {
+    const id = encodeURIComponent(uuidOrName || "Steve");
+    return "https://mc-heads.net/player/" + id + "/180";
+}
+
+/** KDR с двумя знаками. */
+function fmtKdr(kills, deaths) {
+    if (deaths === 0) return kills > 0 ? kills.toFixed(2) : "0.00";
+    return (kills / deaths).toFixed(2);
+}
+
+/** HTML-экранирование. */
+function esc(s) {
+    return String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+}
+
+/* ---------------- Онлайн в шапке ---------------- */
+
+async function initOnline() {
+    const pill = document.getElementById("online-pill");
+    const text = document.getElementById("online-text");
+    const infoOnline = document.getElementById("info-online");
+    const infoTotal = document.getElementById("info-players-total");
+    if (!pill && !infoOnline) return;
+
+    try {
+        const s = await api("/api/status");
+        const online = s.online ?? 0;
+        const max = s.max ?? "?";
+        if (text) text.textContent = online + " / " + max + " онлайн";
+        if (infoOnline) infoOnline.textContent = online + " / " + max;
+        if (infoTotal) {
+            infoTotal.textContent = "Игроков с статистикой: " + fmt(s.players ?? 0);
+        }
+        const ip = document.getElementById("server-ip");
+        if (ip && s.ip) ip.textContent = s.ip;
+        pill.classList.toggle("offline", online === 0);
+
+        // «Игроков в топе» — число записей рейтинга
+        const topInfo = document.getElementById("info-players");
+        if (topInfo) {
+            try {
+                const lb = await api("/api/leaderboard");
+                topInfo.textContent = fmt((lb.players || []).length);
+            } catch (e) {
+                topInfo.textContent = "—";
+            }
+        }
+    } catch (e) {
+        if (text) text.textContent = "сервер недоступен";
+        pill.classList.add("offline");
+        if (infoOnline) infoOnline.textContent = "—";
+        if (infoTotal) infoTotal.textContent = "Не удалось получить данные сервера";
+        const topInfo = document.getElementById("info-players");
+        if (topInfo) topInfo.textContent = "—";
+    }
+}
+
+/* ---------------- Поиск игроков в шапке ---------------- */
+
+function initSearch() {
+    const input = document.getElementById("search-input");
+    const box = document.getElementById("search-results");
+    if (!input || !box) return;
+
+    let timer = null;
+    let names = null; // кэш всех ников: [{name, uuid}] — подгружаем один раз
+
+    async function loadNames() {
+        if (names) return names;
+        try {
+            const data = await api("/api/players");
+            names = data.players || [];
+        } catch (e) {
+            names = [];
+        }
+        return names;
+    }
+
+    function render(list, q) {
+        if (!q) {
+            box.classList.remove("open");
+            return;
+        }
+        const lower = q.toLowerCase();
+        const hits = list
+            .filter(p => (p.name || "").toLowerCase().includes(lower))
+            .slice(0, 8);
+
+        if (hits.length === 0) {
+            box.innerHTML = '<div class="hint">Ник не найден</div>';
+        } else {
+            box.innerHTML = hits.map(p =>
+                '<a href="player.html?name=' + encodeURIComponent(p.name) + '">' +
+                '<img src="' + headUrl(p.uuid || p.name, 48) + '" alt="" loading="lazy">' +
+                esc(p.name) + '</a>'
+            ).join("");
+        }
+        box.classList.add("open");
+    }
+
+    input.addEventListener("input", () => {
+        clearTimeout(timer);
+        const q = input.value.trim();
+        timer = setTimeout(async () => {
+            const list = await loadNames();
+            render(list, q);
+        }, 180);
+    });
+
+    input.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            const q = input.value.trim();
+            if (q) location.href = "player.html?name=" + encodeURIComponent(q);
+        }
+        if (e.key === "Escape") {
+            box.classList.remove("open");
+            input.blur();
+        }
+    });
+
+    document.addEventListener("click", e => {
+        if (!box.contains(e.target) && e.target !== input) {
+            box.classList.remove("open");
+        }
+    });
+
+    input.addEventListener("focus", () => {
+        if (input.value.trim()) input.dispatchEvent(new Event("input"));
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initOnline();
+    initSearch();
+});

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль игрока — EventParty</title>
+    <meta name="description" content="Профиль игрока EventParty: статистика, ELO и история ивентов.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231473d4'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>EP</text></svg>">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-mark">EP</span>
+            <span>EventParty<span class="logo-sub">Minecraft ивенты</span></span>
+        </a>
+        <nav class="nav">
+            <a href="index.html">Топ игроков</a>
+            <a href="events.html">Ивенты</a>
+            <a href="info.html">О сервере</a>
+        </nav>
+        <div class="header-right">
+            <span class="online-pill" id="online-pill"><span class="dot"></span><span id="online-text">…</span></span>
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Поиск игрока…" autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container" id="content">
+
+    <div class="page-head" style="padding-bottom:10px">
+        <a class="back-link" href="index.html">← К рейтингу</a>
+    </div>
+
+    <div class="profile-hero skeleton" style="height:184px" id="hero-skeleton"></div>
+
+    <section class="stat-grid" id="stat-grid">
+        <div class="stat-card skeleton" style="height:92px"></div>
+        <div class="stat-card skeleton" style="height:92px"></div>
+        <div class="stat-card skeleton" style="height:92px"></div>
+        <div class="stat-card skeleton" style="height:92px"></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>История ивентов</h2>
+            <span class="hint" id="history-hint">Последние выступления</span>
+        </div>
+        <div class="table-wrap">
+            <table class="lb">
+                <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Ивент</th>
+                    <th class="num">Место</th>
+                    <th class="num">Очки</th>
+                    <th class="num">Изменение ELO</th>
+                </tr>
+                </thead>
+                <tbody id="history-body">
+                <tr><td colspan="5"><div class="loading">Загрузка профиля…</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© EventParty — командные ивенты в Minecraft</span>
+        <span>
+            <a href="index.html">Топ игроков</a> ·
+            <a href="events.html">Ивенты</a> ·
+            <a href="https://discord.gg/f78BcvkCK8" target="_blank" rel="noopener">Discord</a>
+        </span>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

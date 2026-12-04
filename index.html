@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топ игроков по ELO — EventParty</title>
+    <meta name="description" content="Официальный рейтинг игроков EventParty по ELO: топ-3 и полная таблица.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231473d4'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>EP</text></svg>">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-mark">EP</span>
+            <span>EventParty<span class="logo-sub">Minecraft ивенты</span></span>
+        </a>
+        <nav class="nav">
+            <a href="index.html" class="active">Топ игроков</a>
+            <a href="events.html">Ивенты</a>
+            <a href="info.html">О сервере</a>
+        </nav>
+        <div class="header-right">
+            <span class="online-pill" id="online-pill"><span class="dot"></span><span id="online-text">…</span></span>
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Поиск игрока…" autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-head">
+        <p class="eyebrow">Официальная статистика</p>
+        <div class="head-row">
+            <div>
+                <h1>EventParty — рейтинг игроков</h1>
+                <p class="subtitle">Рейтинг по ELO · обновляется автоматически с сервера</p>
+            </div>
+            <span class="count-badge" id="players-count">… игроков</span>
+        </div>
+    </section>
+
+    <!-- Подиум топ-3 -->
+    <section class="podium" id="podium">
+        <div class="podium-card skeleton" style="height:210px"></div>
+        <div class="podium-card skeleton" style="height:210px"></div>
+        <div class="podium-card skeleton" style="height:210px"></div>
+    </section>
+
+    <!-- Таблица лидеров -->
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Таблица лидеров</h2>
+            <span class="hint">Сортировка по ELO</span>
+        </div>
+        <div class="table-wrap">
+            <table class="lb">
+                <thead>
+                <tr>
+                    <th>Место</th>
+                    <th>Игрок</th>
+                    <th class="num">ELO</th>
+                    <th class="num">Ивенты</th>
+                    <th class="num">Победы</th>
+                    <th class="num">Киллы</th>
+                    <th class="num">Смерти</th>
+                    <th class="num">KDR</th>
+                </tr>
+                </thead>
+                <tbody id="lb-body">
+                <tr><td colspan="8">
+                    <div class="loading">Загрузка рейтинга…</div>
+                </td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="panel-foot" id="lb-foot" hidden>
+            <button class="btn" id="lb-more">Показать ещё</button>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>© EventParty — командные ивенты в Minecraft</span>
+        <span>
+            <a href="index.html">Топ игроков</a> ·
+            <a href="events.html">Ивенты</a> ·
+            <a href="https://discord.gg/f78BcvkCK8" target="_blank" rel="noopener">Discord</a>
+        </span>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/leaderboard.js"></script>
+</body>
+</html>
