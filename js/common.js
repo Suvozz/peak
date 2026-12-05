@@ -67,13 +67,19 @@ function fromSnapshot(snap, path) {
             const history = [];
             for (const e of events) {
                 for (const r of (e.results || [])) {
-                    if ((r.players || "").includes(found.uuid)) {
-                        history.push({
-                            ended: e.ended, team: r.team, place: r.place,
-                            points: r.points, eloDelta: r.eloDelta
-                        });
-                        break; // в ивенте игрок играет за одну команду
-                    }
+                    if (!(r.players || "").includes(found.uuid)) continue;
+                    // Состав: «uuid|ник|киллы|смерти,…» (старые записи — «uuid|ник»)
+                    const entry = (r.players || "").split(",")
+                        .find(s => s.startsWith(found.uuid + "|"));
+                    const parts = entry ? entry.split("|") : [];
+                    const hasKd = parts.length >= 4;
+                    history.push({
+                        ended: e.ended, team: r.team, place: r.place,
+                        points: r.points, eloDelta: r.eloDelta,
+                        kills: hasKd ? Number(parts[2]) || 0 : undefined,
+                        deaths: hasKd ? Number(parts[3]) || 0 : undefined
+                    });
+                    break; // в ивенте игрок играет за одну команду
                 }
             }
             history.sort((a, b) => b.ended - a.ended);

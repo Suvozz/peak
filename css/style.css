@@ -653,6 +653,9 @@ table.lb th.num, table.lb td.num {
     background: var(--blue-50);
     border: 2px solid var(--blue-200);
     flex-shrink: 0;
+    display: block;
+    object-fit: cover;
+    image-rendering: pixelated;
 }
 
 .profile-id { min-width: 0; }
@@ -753,6 +756,11 @@ table.lb th.num, table.lb td.num {
     color: #9a6b00;
 }
 
+/* Полоса результата в истории ивентов: победа — зелёная,
+   поражение — красная (справа от строки) */
+table.lb tbody tr.win td:last-child { box-shadow: inset -5px 0 0 var(--green); }
+table.lb tbody tr.lose td:last-child { box-shadow: inset -5px 0 0 var(--red); }
+
 /* ---------------- Информация / игры ---------------- */
 
 .info-grid {
@@ -791,6 +799,12 @@ table.lb th.num, table.lb td.num {
     font-weight: 800;
     color: var(--blue-700);
     line-height: 1.2;
+}
+
+/* Айпи сервера длинный — не даём ему обрезаться в карточке */
+#server-ip {
+    font-size: 19px;
+    word-break: break-all;
 }
 
 .game-card {
