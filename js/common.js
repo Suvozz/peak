@@ -63,15 +63,21 @@ function fromSnapshot(snap, path) {
                 found = players.find(p => (p.name || "").toLowerCase() === name) || null;
             }
             if (!found) return { found: false };
-            // История: из последних ивентов, где игрок был в составе команды
+            // История: из последних ивентов, где игрок был в составе команды.
+            // Состав: «uuid|ник|киллы|смерти,…»; ищем по UUID, а если он
+            // сменился — по нику (старые записи — «uuid|ник», киллов нет).
             const history = [];
             for (const e of events) {
                 for (const r of (e.results || [])) {
-                    if (!(r.players || "").includes(found.uuid)) continue;
-                    // Состав: «uuid|ник|киллы|смерти,…» (старые записи — «uuid|ник»)
-                    const entry = (r.players || "").split(",")
-                        .find(s => s.startsWith(found.uuid + "|"));
-                    const parts = entry ? entry.split("|") : [];
+                    const entries = (r.players || "").split(",");
+                    const entry = entries.find(s => s.startsWith(found.uuid + "|"))
+                        || entries.find(s => {
+                            const p = s.split("|");
+                            return p.length >= 2
+                                && (p[1] || "").toLowerCase() === (found.name || "").toLowerCase();
+                        });
+                    if (!entry) continue;
+                    const parts = entry.split("|");
                     const hasKd = parts.length >= 4;
                     history.push({
                         ended: e.ended, team: r.team, place: r.place,
@@ -145,6 +151,33 @@ function skinUrl(uuidOrName) {
     const id = encodeURIComponent(uuidOrName || "Steve");
     return "https://mc-heads.net/player/" + id + "/180";
 }
+
+/* Глобальный фолбэк аватаров mc-heads: у некоторых аккаунтов запрос
+   по UUID зависает у mc-heads — тогда пробуем по нику (alt картинки),
+   затем показываем Steve. Ловим error в фазе capture, т.к. он не всплывает. */
+document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    const m = (img.src || "").match(/mc-heads\.net\/avatar\/([^/?]+)\/(\d+)/);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    const size = m[2];
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    const name = (img.alt || "").trim();
+    if (img.dataset.fb !== "1") {
+        img.dataset.fb = "1";
+        if (isUuid && name && name !== id) {
+            img.src = headUrl(name, size); // повтор по нику
+        } else {
+            img.src = headUrl("Steve", size);
+        }
+        return;
+    }
+    if (img.dataset.fb !== "2") {
+        img.dataset.fb = "2";
+        img.src = headUrl("Steve", size);
+    }
+}, true);
 
 /** KDR с двумя знаками. */
 function fmtKdr(kills, deaths) {
