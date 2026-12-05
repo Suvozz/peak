@@ -42,14 +42,24 @@ function fromSnapshot(snap, path) {
     const query = qIndex >= 0 ? path.slice(qIndex + 1) : "";
     const players = snap.players || [];
     const events = snap.events || [];
+    // Один ник — одна строка в топе: у ника бывает два UUID (смена
+    // режима авторизации), оставляем запись с бо́льшим ELO (список
+    // уже отсортирован по убыванию).
+    const seen = new Set();
+    const unique = players.filter(p => {
+        const key = (p.name || "").toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
 
     switch (endpoint) {
         case "/api/status":
             return snap.status || {};
         case "/api/leaderboard":
-            return { players };
+            return { players: unique };
         case "/api/players":
-            return { players: players.map(p => ({ name: p.name, uuid: p.uuid })) };
+            return { players: unique.map(p => ({ name: p.name, uuid: p.uuid })) };
         case "/api/events":
             return { events };
         case "/api/player": {
